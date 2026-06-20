@@ -1,0 +1,16 @@
+No.,Ticker,Company,Sector,Industry,Country,Market Cap,P/E,Price,Change,Volume,Shs Float
+1,DRYA,Dry-Run Fixture Alpha Inc,Healthcare,Biotechnology,USA,45.2M,-,4.85,1.2%,612000,8200000
+2,DRYB,Dry-Run Fixture Beta Corp,Technology,Software,USA,120.5M,18.4,9.40,-0.5%,430000,15000000
+3,DRYC,Dry-Run Fixture Gamma Ltd,Energy,Oil & Gas E&P,USA,38.9M,-,2.10,3.8%,2100000,11500000
+4,DRYD,Dry-Run Fixture Delta Group,Industrials,Aerospace,USA,210.0M,22.1,14.75,0.2%,180000,28000000
+5,DRYE,Dry-Run Fixture Epsilon Co,Healthcare,Biotechnology,USA,22.4M,-,1.35,-2.1%,950000,6400000
+6,DRYF,Dry-Run Fixture Zeta Inc,Consumer Cyclical,Specialty Retail,USA,95.0M,-,6.20,4.5%,780000,17800000
+7,DRYG,Dry-Run Fixture Eta Holdings,Financial,Shell Companies,USA,12.1M,-,0.75,0.0%,300000,9000000
+8,DRYH,Dry-Run Fixture Theta Pharma,Healthcare,Biotechnology,USA,55.6M,-,3.40,6.7%,1450000,5200000
+9,DRYI,Dry-Run Fixture Iota Mining,Basic Materials,Other Industrial Metals,USA,80.3M,-,5.90,-1.0%,260000,21000000
+10,DRYJ,Dry-Run Fixture Kappa Robotics,Technology,Semiconductors,USA,310.0M,30.2,17.10,1.8%,150000,32000000
+11,DRYK,Dry-Run Fixture Lambda Bio,Healthcare,Biotechnology,USA,18.7M,-,1.10,-3.5%,2400000,7100000
+12,DRYL,Dry-Run Fixture Mu Logistics,Industrials,Trucking,USA,150.2M,15.6,11.30,0.4%,210000,24500000
+13,DRYM,Dry-Run Fixture Nu Energy,Energy,Solar,USA,29.8M,-,2.65,2.9%,1100000,9800000
+14,DRYN,Dry-Run Fixture Xi Cloud,Technology,Software - Application,USA,1850.0M,40.5,28.90,-1.2%,500000,55000000
+15,DRYO,Dry-Run Fixture Omicron Foods,Consumer Defensive,Packaged Foods,USA,8.5M,-,0.45,-5.0%,3200000,4100000

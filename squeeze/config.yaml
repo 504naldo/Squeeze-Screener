@@ -1,0 +1,62 @@
+# Squeeze-Screener configuration.
+#
+# This is a RESEARCH/SCREENING tool. Nothing produced from this config or the
+# scores it drives should be read as a buy/sell signal or a forecast of future
+# price action -- it only ranks tickers by how closely their float, short
+# interest, volume, and price-action characteristics match a "coiled,
+# low-float" pattern that is commonly discussed in squeeze setups.
+#
+# Every field here mirrors a field on the dataclasses in squeeze/config.py.
+# Anything you omit falls back to the dataclass default, so this file only
+# needs to list the values you want to override.
+
+universe:
+  min_price: 1.0              # hard gate: tickers below this are dropped
+  max_price: 20.0             # hard gate: tickers above this are dropped
+  max_market_cap: 2_000_000_000   # $2B ceiling -- keeps the universe small/micro-cap
+  max_float_shares: 50_000_000    # hard gate: shares float must be <= this
+  min_avg_volume: 200_000         # liquidity floor so we can actually trade size
+
+scoring:
+  weights:
+    float: 0.20
+    short_interest: 0.25
+    days_to_cover: 0.15
+    relvol: 0.15
+    coil: 0.15
+    catalyst: 0.10
+
+  float_cap_shares: 50_000_000     # float score reaches 0 at/above this size
+  short_interest_saturation_pct: 0.50   # short interest as % of float reaching score 1.0
+  days_to_cover_saturation_days: 10.0   # days-to-cover reaching score 1.0
+
+  relvol:
+    cap: 5.0                       # relative volume score saturates at this multiple
+
+  coil:
+    window_days: 10                # lookback window for the tightness measurement
+    max_range_pct: 0.30            # a 30% high/low range over the window scores 0
+
+  falling_knife:
+    lookback_days: 5               # window used to detect an already-extended move
+    threshold_pct: 0.25            # gains below this incur no penalty
+    max_pct: 1.00                  # gains at/above this saturate the penalty
+    penalty_weight: 0.30           # weight subtracted from the composite score
+
+  catalyst:
+    lookback_days: 10
+    forms: ["8-K", "S-1", "S-3", "424B5", "13D", "13G", "4"]
+    score_per_filing: 0.5          # capped at 1.0 total
+
+data:
+  cache_dir: ".cache/squeeze"
+  cache_ttl_hours: 12
+  sec_user_agent: "Squeeze-Screener research-tool (set SEC_USER_AGENT env var with your contact email)"
+  sec_requests_per_second: 4       # stays well under SEC EDGAR's 10 req/sec limit
+
+short_interest:
+  provider: "yfinance"             # yfinance | ortex | fintel
+  fallback_to_yfinance: true       # if the configured provider fails, fall back
+
+universe_provider:
+  provider: "finviz"                # finviz | polygon
